@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-image: url("{{ url_for('static', filename='bg.jpg') }}");
+            background-size: 100% 100%;
+            background-attachment: fixed;
+            background-position: center;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            image-rendering: -webkit-optimize-contrast;
+        }
+        .container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            text-align: left;
+            background: transparent;
+            padding: 20px 30px;
+            border-radius: 10px;
+            z-index: 1000;
+        }
+
+        .open-home-btn {
+            display: inline-block;
+            margin-top: 12px;
+            background: rgba(255,255,255,0.9);
+            color: #111;
+            padding: 8px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .open-home-btn:hover {
+            background: rgba(255,255,255,1);
+        }
+        h1 {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+        p {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Algerian Forest Fire Prediction</h1>
+        <p>Algerian forest fires represent one of North Africa's most severe environmental and humanitarian challenges, occurring mainly in the hot, dry summer months. These fires can consume thousands of hectares of woodland, threaten lives and homes, and damage local livelihoods. Climate change is increasing their frequency and intensity.</p>
+
+        <h3 style="color: white; margin-top: 12px;">Primary causes</h3>
+        <ul style="color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); line-height: 1.6; margin-left: 18px;">
+            <li><strong>Climate change effects:</strong> rising temperatures, prolonged heatwaves, and severe droughts create tinder-like conditions.</li>
+            <li><strong>Human activity:</strong> many fires are caused by human actions — negligence (discarded cigarettes, uncontrolled agricultural burns) or arson.</li>
+            <li><strong>Weather amplifiers:</strong> strong Sirocco (Chelili) winds spread flames rapidly and can hinder aerial firefighting.</li>
+            <li><strong>Fuel sources:</strong> dense stands of Aleppo pine and cedar provide abundant, highly flammable fuel.</li>
+        </ul>
+         <h3 style="color: white; margin-top: 12px;">Most Vulnerable Regions</h3>
+         <ul style="color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); line-height: 1.6; margin-left: 18px;">
+            <li><strong>Kabylia Region (Tizi Ouzou, Béjaïa, Bouira) – most frequently and severely affected</strong></li>
+            <li><strong>Eastern Sahara (Guelma, Annaba, Constantine) – high fire risk due to dry climate and sparse vegetation</strong></li>
+        </ul>
+         <h3 style="color: white; margin-top: 12px;">Environmental Damage</h3>
+         <p style="color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); line-height: 1.6; margin-left: 18px;">
+            Forest fires cause significant environmental damage:
+            <ul style="color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); line-height: 1.6; margin-left: 18px;">
+                <li>Loss of biodiversity and habitat destruction</li>
+                <li>Soil erosion and degradation</li>
+                <li>Water quality deterioration</li>
+                <li>Release of carbon dioxide and other pollutants into the atmosphere</li>
+            </ul>
+        </p>
+
+        <a class="open-home-btn" href="{{ url_for('predict_datapoint') }}">Start Prediction</a>
+    </div>
+</body>
+</html>
